@@ -22,6 +22,7 @@ export interface UserProfile {
   phone: string | null;
   avatar_url: string | null;
   role: DatabaseRole;
+  account_status?: 'active' | 'pending_approval' | 'inactive';
   assigned_ward: number | null;
   department: string | null;
   created_at: string;

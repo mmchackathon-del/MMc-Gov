@@ -253,7 +253,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       searchWardsHeading: 'Wards',
       searchReportPrompt: 'Report this problem instead',
       imageAlt: 'Tree-lined boulevard in a foothill city like Butwal beneath green Churia hills in morning daylight',
-      imageCaption: 'Civic demonstration portal · Rupandehi, Nepal',
+      imageCaption: 'Butwal Sub-Metropolitan City · Rupandehi, Nepal',
     },
     quickActions: {
       sectionTitle: 'Resident Quick Actions',
@@ -321,17 +321,17 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       sectionSubtitle:
         'A transparent view of how civic complaints move from submission to resolution across Butwal’s 19 wards.',
       illustrativeNotice:
-        'Illustrative sample figures for Phase 1 demonstration only — these are not verified municipal performance statistics.',
+        'No fabricated performance figures are displayed. Complaint resolution metrics appear automatically once the live database is connected.',
       metrics: {
-        resolvedValue: '1,240+',
-        resolvedLabel: 'Issues Resolved This Year',
-        resolvedNote: 'Illustrative sample figure',
-        responseValue: '48 hrs',
+        resolvedValue: '—',
+        resolvedLabel: 'Issues Resolved',
+        resolvedNote: 'Pending live database connection',
+        responseValue: '—',
         responseLabel: 'Average First Response Time',
-        responseNote: 'Illustrative sample figure',
+        responseNote: 'Pending live database connection',
         wardsValue: '19 / 19',
-        wardsLabel: 'Wards Actively Connected',
-        wardsNote: 'Scope across Butwal Sub-Metro',
+        wardsLabel: 'Wards Covered',
+        wardsNote: 'Verified Butwal Sub-Metropolitan City scope',
       },
       workflowTitle: 'How grievance tracking is structured',
       steps: [
@@ -368,7 +368,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       descriptionLabel: 'Description',
       descriptionPlaceholder: 'Describe what you observed and any immediate safety concern (avoid personal phone numbers or names).',
       photoLabel: 'Optional photo preview (kept locally only)',
-      photoHint: 'JPEG, PNG, or WebP up to 5 MB. Never uploaded in Phase 1.',
+      photoHint: 'JPEG, PNG, or WebP up to 5 MB. Live uploads require authenticated Supabase submission.',
       removePhoto: 'Remove photo',
       cancel: 'Cancel',
       submit: 'Submit Demo Report',
@@ -393,14 +393,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     trackModal: {
       title: 'Track My Complaint ID',
-      subtitle: 'Enter a demonstration complaint ID to inspect its status and progress timeline.',
+      subtitle: 'Enter a complaint tracking ID to inspect its status and progress timeline.',
       inputLabel: 'Complaint ID',
-      inputPlaceholder: 'Enter BTW-1042 or BTW-1089',
+      inputPlaceholder: 'Enter tracking ID (e.g., BTW-XXXX)',
       lookupBtn: 'Check Status',
-      sampleLabel: 'Try sample IDs:',
+      sampleLabel: 'Format:',
       sessionIdsLabel: 'Your session IDs:',
-      emptyPrompt: 'Enter a valid BTW-XXXX ID above or pick a sample ID to view its timeline.',
-      invalidError: 'No complaint found for that ID. Try BTW-1042, BTW-1089, or an ID you submitted in this session.',
+      emptyPrompt: 'Enter a valid tracking ID above to view its status timeline.',
+      invalidError: 'No complaint found for that ID. Check your tracking ID or sign in to view live Supabase complaints.',
       demoRecordBadge: 'Demonstration Record — Sample data, not an official municipal filing.',
       timelineTitle: 'Progress Timeline',
       latestUpdateTitle: 'Latest Update',
@@ -413,7 +413,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     serviceDrawer: {
       closeBtn: 'Close',
-      demoNotice: 'Phase 1 reference guide using demonstration status details only. Official live feeds are not yet connected.',
+      demoNotice: 'Reference guide only. Live highway, waste, and dispatch feeds are not currently connected.',
       reportRelatedBtn: 'Report a Related Issue',
       filterMapBtn: 'Show Related Issues on Map',
       visitOfficialPortal: 'Visit Official Portal (butwalmun.gov.np)',
@@ -421,9 +421,9 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       siddhababa: {
         title: 'Road & Siddhababa Highway Alert',
         intro:
-          'Quick guidance for checking sample highway advisories and flagging road surface damage or landslide hazards along approach corridors.',
-        statusTitle: 'Sample Highway Status',
-        statusText: 'Siddhababa Highway: Clear (Demonstration status only — verify real conditions with local Traffic Police 103 before travel).',
+          'Guidance for checking real road conditions and flagging road surface damage or landslide hazards along approach corridors.',
+        statusTitle: 'Highway Status',
+        statusText: 'No live Siddhababa highway feed connected. Verify real conditions with local Traffic Police 103 or Police 100 before travel.',
         guidanceTitle: 'What you can report here',
         guidancePoints: [
           'Deep potholes, broken asphalt edges, or uneven road repairs.',
@@ -435,8 +435,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         title: 'Garbage & Drainage Guide',
         intro:
           'Coordinate local cleanliness concerns across Wards 1–19 by pinpointing missed pickups and blocked surface drains.',
-        statusTitle: 'Sample Collection Status',
-        statusText: 'Ward 1–19 Waste Collection: On Schedule (Demonstration status only — exact ward pickup timetables are not included in Phase 1).',
+        statusTitle: 'Collection Schedule',
+        statusText: 'No live collection schedule feed connected. Confirm ward-level pickup timetables with your Ward Office or call +977-71-540035.',
         guidanceTitle: 'Common reports',
         guidancePoints: [
           'Uncollected roadside waste piles or overflowing corner bins.',
@@ -460,20 +460,20 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ward_services: {
         title: 'Civic & Ward Services (Wards 1–19)',
         intro:
-          'Basic reference index covering all 19 wards of Butwal Sub-Metropolitan City. Exact official office addresses and ward-level phone directories will be verified before later phases.',
+          'Reference index covering all 19 wards of Butwal Sub-Metropolitan City. Exact official office street addresses and ward phone numbers remain pending verification.',
         note: 'For verified notices, citizen charter, and official municipal applications, visit the official Butwal Sub-Metropolitan City portal below.',
       },
       health_emergency: {
         title: 'Health & Emergency Contacts',
         intro:
-          'Standard Nepal national emergency shortcodes for urgent assistance. For life-threatening emergencies, call immediately rather than filing an online issue.',
-        note: 'Phase 1 intentionally omits unverified private hospital listings or ambulance schedules.',
+          'Verified Nepal national emergency shortcodes for urgent assistance. For life-threatening emergencies, call immediately rather than filing an online issue.',
+        note: 'Unverified private hospital listings and ambulance schedules are intentionally omitted.',
       },
       transit: {
         title: 'Lumbini–Butwal Transit',
         intro:
-          'Share local transit infrastructure concerns such as damaged bus bays, faded zebra crossings, or traffic congestion points. Live route schedules and fares are not published in this Phase 1 demonstration.',
-        note: 'No live bus timing, fare charts, or official operator schedules are invented in this build.',
+          'Share local transit infrastructure concerns such as damaged bus bays, faded zebra crossings, or traffic congestion points. Live route schedules and fares are not published here.',
+        note: 'No live bus timing, fare charts, or official operator schedules are invented.',
         guidancePoints: [
           'Faded pedestrian crossings near schools, clinics, and major chowks.',
           'Damaged passenger shelters or inaccessible curb ramps.',
@@ -483,20 +483,20 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       about: {
         title: 'About Hamro Butwal & Contact',
         intro:
-          'Hamro Butwal is an independent civic-technology hackathon project designed to demonstrate resident-first problem reporting and transparent complaint tracking for Butwal Sub-Metropolitan City.',
+          'Hamro Butwal is an independent civic platform designed to support resident-first problem reporting and transparent complaint tracking for Butwal Sub-Metropolitan City.',
         points: [
-          'Independent platform — NOT an officially authorized government or municipal system.',
-          'Phase 1 uses local in-browser demonstration data with no real database persistence or live dispatch.',
-          'Future phases are structured to support verified backend storage (such as Supabase), role-based ward routing, and spatial duplicate detection.',
+          'Independent platform — NOT an official website of Butwal Sub-Metropolitan City.',
+          'No fabricated demo complaints, budgets, performance stats, or live alerts are published.',
+          'Verified government links connect directly to butwalmun.gov.np, daorupandehi.moha.gov.np, ocmcm.lumbini.gov.np, and ppc.lumbini.gov.np.',
         ],
         contactHeading: 'Project Contact & Official Channels',
         contactBody:
-          'For official municipal grievances or urgent public notices, please contact Butwal Sub-Metropolitan City directly via butwalmun.gov.np or dial emergency numbers 100 / 101 / 102 / 103.',
+          'For official municipal grievances or urgent public notices, please contact Butwal Sub-Metropolitan City directly via butwalmun.gov.np (+977-71-540035) or dial emergency numbers 100 / 101 / 102 / 103.',
       },
     },
     footer: {
       brandDesc:
-        'An independent civic problem-solving prototype helping residents explore reporting, tracking, and public service workflows across Butwal’s 19 wards.',
+        'An independent civic problem-solving platform helping residents access verified public service links, emergency numbers, and complaint tracking across Butwal’s 19 wards.',
       emergencyHeading: 'Emergency Contacts',
       directoryHeading: 'Civic Links',
       wardDirectoryBtn: 'Ward Office Directory (1–19)',
@@ -507,8 +507,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       trackComplaintLink: 'Track My Complaint ID',
       disclaimerTitle: 'Independent Platform Disclaimer',
       disclaimerText:
-        'Hamro Butwal is an independent hackathon demonstration platform and is NOT an official website of Butwal Sub-Metropolitan City. All complaints, statuses, timestamps, and metrics displayed in Phase 1 are illustrative sample data stored locally in your browser session.',
-      copyright: '© 2026 Hamro Butwal · Phase 1 Prototype',
+        'Hamro Butwal is an independent civic platform and is NOT an official website of Butwal Sub-Metropolitan City. Official portal links and emergency numbers are verified; live complaint tracking requires Supabase configuration.',
+      copyright: '© 2026 Hamro Butwal · Independent Civic Platform',
     },
   },
   ne: {
@@ -613,17 +613,17 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       sectionSubtitle:
         'बुटवलका १९ वटै वडामा नागरिक गुनासो दर्तादेखि समाधानसम्म कसरी अगाडि बढ्छ भन्ने स्पष्ट रूपरेखा।',
       illustrativeNotice:
-        'यी चरण १ प्रदर्शनका लागि केवल नमुना (उदाहरण) अंकहरू हुन् — प्रमाणित नगर तथ्याङ्क होइनन्।',
+        'यहाँ कुनै काल्पनिक तथ्याङ्क राखिएको छैन। प्रत्यक्ष डेटाबेस जोडिएपछि मात्र वास्तविक समाधान विवरण देखाइन्छ।',
       metrics: {
-        resolvedValue: '१,२४०+',
-        resolvedLabel: 'यस वर्ष समाधान भएका समस्या',
-        resolvedNote: 'उदाहरण नमुना अंक',
-        responseValue: '४८ घण्टा',
+        resolvedValue: '—',
+        resolvedLabel: 'समाधान भएका समस्या',
+        resolvedNote: 'प्रत्यक्ष डेटाबेस जडान प्रतीक्षित',
+        responseValue: '—',
         responseLabel: 'औसत पहिलो प्रतिक्रिया समय',
-        responseNote: 'उदाहरण नमुना अंक',
+        responseNote: 'प्रत्यक्ष डेटाबेस जडान प्रतीक्षित',
         wardsValue: '१९ / १९',
-        wardsLabel: 'सक्रिय जोडिएका वडाहरू',
-        wardsNote: 'बुटवल उपमहानगर क्षेत्र',
+        wardsLabel: 'समेटिएका वडाहरू',
+        wardsNote: 'बुटवल उपमहानगरपालिकाको प्रमाणित क्षेत्र',
       },
       workflowTitle: 'गुनासो ट्र्याकिङ कसरी व्यवस्थित हुन्छ',
       steps: [
@@ -660,7 +660,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       descriptionLabel: 'विवरण',
       descriptionPlaceholder: 'देखिएको समस्या र सुरक्षा जोखिम स्पष्ट लेख्नुहोस् (व्यक्तिगत फोन वा नाम नलेख्नुहोस्)।',
       photoLabel: 'ऐच्छिक तस्वीर पूर्वदृश्य (स्थानीय मात्र)',
-      photoHint: 'JPEG, PNG, वा WebP अधिकतम 5 MB। चरण १ मा अपलोड हुँदैन।',
+      photoHint: 'JPEG, PNG, वा WebP अधिकतम 5 MB। प्रत्यक्ष अपलोडका लागि लगइन र Supabase आवश्यक छ।',
       removePhoto: 'तस्वीर हटाउनुहोस्',
       cancel: 'रद्द गर्नुहोस्',
       submit: 'नमुना रिपोर्ट पेश गर्नुहोस्',
@@ -685,14 +685,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     trackModal: {
       title: 'मेरो गुनासो आईडी ट्र्याक गर्नुहोस्',
-      subtitle: 'स्थिति र प्रगति समयरेखा हेर्न नमुना गुनासो आईडी राख्नुहोस्।',
+      subtitle: 'स्थिति र प्रगति समयरेखा हेर्न गुनासो ट्र्याकिङ आईडी राख्नुहोस्।',
       inputLabel: 'गुनासो आईडी',
-      inputPlaceholder: 'BTW-1042 वा BTW-1089 लेख्नुहोस्',
+      inputPlaceholder: 'ट्र्याकिङ आईडी लेख्नुहोस् (जस्तै: BTW-XXXX)',
       lookupBtn: 'स्थिति हेर्नुहोस्',
-      sampleLabel: 'नमुना आईडी प्रयास गर्नुहोस्:',
+      sampleLabel: 'ढाँचा:',
       sessionIdsLabel: 'तपाईंका सत्र आईडीहरू:',
-      emptyPrompt: 'समयरेखा हेर्न BTW-XXXX आईडी लेख्नुहोस् वा नमुना आईडी छान्नुहोस्।',
-      invalidError: 'यो आईडीको गुनासो फेला परेन। कृपया BTW-1042, BTW-1089, वा यो सत्रमा थपिएको आईडी प्रयोग गर्नुहोस्।',
+      emptyPrompt: 'समयरेखा हेर्न माथि मान्य ट्र्याकिङ आईडी लेख्नुहोस्।',
+      invalidError: 'यो आईडीको गुनासो फेला परेन। कृपया ट्र्याकिङ आईडी जाँच गर्नुहोस् वा प्रत्यक्ष गुनासोका लागि साइन इन गर्नुहोस्।',
       demoRecordBadge: 'नमुना अभिलेख — यो उदाहरण डेटा हो, आधिकारिक सरकारी दर्ता होइन।',
       timelineTitle: 'प्रगति समयरेखा',
       latestUpdateTitle: 'पछिल्लो जानकारी',
@@ -705,16 +705,16 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     serviceDrawer: {
       closeBtn: 'बन्द गर्नुहोस्',
-      demoNotice: 'चरण १ सन्दर्भ गाइडमा नमुना स्थिति मात्र देखाइएको छ। प्रत्यक्ष सरकारी फिड जोडिएको छैन।',
+      demoNotice: 'मार्गदर्शन मात्र। प्रत्यक्ष राजमार्ग, फोहोर वा विपद फिड जोडिएको छैन।',
       reportRelatedBtn: 'सम्बन्धित समस्या रिपोर्ट गर्नुहोस्',
       filterMapBtn: 'नक्सामा यस्तै समस्या देखाउनुहोस्',
       visitOfficialPortal: 'आधिकारिक पोर्टल हेर्नुहोस् (butwalmun.gov.np)',
       directCallLabel: 'फोन गर्न थिच्नुहोस्',
       siddhababa: {
         title: 'सडक र सिद्धबाबा राजमार्ग सूचना',
-        intro: 'नमुना राजमार्ग स्थिति हेर्न र सडक क्षति वा पहिरो जोखिम रिपोर्ट गर्न यो गाइड प्रयोग गर्नुहोस्।',
-        statusTitle: 'नमुना राजमार्ग स्थिति',
-        statusText: 'सिद्धबाबा राजमार्ग: खुला (नमुना विवरण मात्र — यात्रा अघि ट्राफिक प्रहरी १०३ बाट वास्तविक अवस्था बुझ्नुहोस्)।',
+        intro: 'सडक क्षति वा पहिरो जोखिम रिपोर्ट गर्न र वास्तविक यात्रा अवस्था बुझ्न यो गाइड प्रयोग गर्नुहोस्।',
+        statusTitle: 'राजमार्ग स्थिति',
+        statusText: 'सिद्धबाबा राजमार्गको प्रत्यक्ष फिड जोडिएको छैन। यात्रा अघि ट्राफिक प्रहरी १०३ वा प्रहरी १०० मा वास्तविक अवस्था बुझ्नुहोस्।',
         guidanceTitle: 'यहाँ रिपोर्ट गर्न सकिने विषय',
         guidancePoints: [
           'सडकका गहिरा खाल्डाखुल्डी वा उप्किएको कालोपत्रे।',
@@ -725,8 +725,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       waste_drainage: {
         title: 'फोहोर र ढल निकास गाइड',
         intro: 'वडा १–१९ भरि छुटेको फोहोर संकलन वा बन्द ढल निकास रिपोर्ट गरी सरसफाइमा सघाउनुहोस्।',
-        statusTitle: 'नमुना संकलन स्थिति',
-        statusText: 'वडा १–१९ फोहोर संकलन: नियमित (नमुना विवरण मात्र — वडा अनुसारको समयतालिका चरण १ मा समावेश छैन)।',
+        statusTitle: 'संकलन तालिका',
+        statusText: 'प्रत्यक्ष फोहोर संकलन फिड जोडिएको छैन। वडागत तालिकाका लागि वडा कार्यालय वा +९७७-७१-५४००३५ मा सम्पर्क गर्नुहोस्।',
         guidanceTitle: 'सामान्य गुनासोहरू',
         guidancePoints: [
           'सडक छेउमा थुप्रिएको फोहोर वा भरिएको डस्टबिन।',
@@ -749,19 +749,19 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ward_services: {
         title: 'नागरिक र वडा सेवा (वडा १–१९)',
         intro:
-          'बुटवल उपमहानगरपालिकाका १९ वटै वडाको आधारभूत सन्दर्भ सूची। आधिकारिक ठेगाना र वडा फोन नम्बरहरू आगामी चरणमा प्रमाणित गरिनेछ।',
+          'बुटवल उपमहानगरपालिकाका १९ वटै वडाको सन्दर्भ सूची। सटीक वडा भवन ठेगाना र फोन नम्बर प्रमाणीकरण प्रतीक्षित छ।',
         note: 'प्रमाणित सूचना र आधिकारिक सेवाका लागि तलको बुटवल उपमहानगरपालिकाको पोर्टल प्रयोग गर्नुहोस्।',
       },
       health_emergency: {
         title: 'स्वास्थ्य र आपतकालीन सम्पर्क',
         intro: 'तत्काल सहायताका लागि नेपालका आधिकारिक आपतकालीन नम्बरहरू। गम्भीर अवस्थामा अनलाइन रिपोर्ट नगरी तुरुन्त फोन गर्नुहोस्।',
-        note: 'अप्रमाणित निजी अस्पताल सूची वा एम्बुलेन्स समयतालिका चरण १ मा राखिएको छैन।',
+        note: 'अप्रमाणित निजी अस्पताल सूची वा एम्बुलेन्स समयतालिका यहाँ राखिएको छैन।',
       },
       transit: {
         title: 'लुम्बिनी–बुटवल यातायात',
         intro:
-          'बिग्रिएको बस बिसौनी, मेटिएको जेब्रा क्रसिङ वा ट्राफिक जाम सम्बन्धी समस्या साझा गर्नुहोस्। प्रत्यक्ष बस तालिका र भाडा दर चरण १ मा राखिएको छैन।',
-        note: 'यो नमुनामा कुनै काल्पनिक बस समय वा भाडा दर देखाइएको छैन।',
+          'बिग्रिएको बस बिसौनी, मेटिएको जेब्रा क्रसिङ वा ट्राफिक जाम सम्बन्धी समस्या साझा गर्नुहोस्। प्रत्यक्ष बस तालिका र भाडा दर यहाँ प्रकाशित छैन।',
+        note: 'कुनै काल्पनिक बस समय वा भाडा दर देखाइएको छैन।',
         guidancePoints: [
           'विद्यालय र मुख्य चोक नजिक मेटिएका जेब्रा क्रसिङ।',
           'बिग्रिएको यात्रु प्रतीक्षालय वा अपाङ्गमैत्री र्‍याम्प समस्या।',
@@ -771,20 +771,20 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       about: {
         title: 'हाम्रो बुटवल बारे र सम्पर्क',
         intro:
-          'हाम्रो बुटवल एक स्वतन्त्र नागरिक प्रविधि ह्याकाथन परियोजना हो, जसले बुटवल उपमहानगरपालिकाका लागि सरल समस्या रिपोर्टिङ र पारदर्शी गुनासो ट्र्याकिङको नमुना प्रस्तुत गर्दछ।',
+          'हाम्रो बुटवल बुटवल उपमहानगरपालिकाका लागि सरल समस्या रिपोर्टिङ र पारदर्शी गुनासो ट्र्याकिङमा सघाउने स्वतन्त्र नागरिक प्लेटफर्म हो।',
         points: [
-          'यो स्वतन्त्र प्लेटफर्म हो — आधिकारिक सरकारी वा नगरपालिकाको प्रणाली होइन।',
-          'चरण १ मा ब्राउजरभित्रको नमुना डेटा मात्र प्रयोग गरिएको छ।',
-          'आगामी चरणमा प्रमाणित डेटाबेस र वडा आधारित कार्यप्रवाह थप्न सकिने संरचना छ।',
+          'यो स्वतन्त्र प्लेटफर्म हो — बुटवल उपमहानगरपालिकाको आधिकारिक वेबसाइट होइन।',
+          'कुनै काल्पनिक नमुना गुनासो, बजेट, तथ्याङ्क वा प्रत्यक्ष चेतावनी राखिएको छैन।',
+          'प्रमाणित सरकारी लिङ्कहरू सिधै butwalmun.gov.np, daorupandehi.moha.gov.np, ocmcm.lumbini.gov.np र ppc.lumbini.gov.np मा जोडिन्छन्।',
         ],
         contactHeading: 'आधिकारिक सम्पर्क च्यानल',
         contactBody:
-          'आधिकारिक नगर गुनासो वा सार्वजनिक सूचनाका लागि butwalmun.gov.np वा आपतकालीन नम्बर १०० / १०१ / १०२ / १०३ मा सम्पर्क गर्नुहोस्।',
+          'आधिकारिक नगर गुनासो वा सार्वजनिक सूचनाका लागि butwalmun.gov.np (+९७७-७१-५४००३५) वा आपतकालीन नम्बर १०० / १०१ / १०२ / १०३ मा सम्पर्क गर्नुहोस्।',
       },
     },
     footer: {
       brandDesc:
-        'बुटवलका १९ वडामा नागरिक समस्या रिपोर्टिङ, ट्र्याकिङ र सेवा पहुँचको नमुना प्रस्तुत गर्ने स्वतन्त्र पोर्टल।',
+        'बुटवलका १९ वडामा प्रमाणित सरकारी सेवा लिङ्क, आपतकालीन नम्बर र गुनासो ट्र्याकिङमा सघाउने स्वतन्त्र नागरिक प्लेटफर्म।',
       emergencyHeading: 'आपतकालीन सम्पर्क',
       directoryHeading: 'महत्वपूर्ण लिङ्कहरू',
       wardDirectoryBtn: 'वडा कार्यालय सूची (१–१९)',
@@ -795,8 +795,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       trackComplaintLink: 'गुनासो आईडी ट्र्याक गर्नुहोस्',
       disclaimerTitle: 'स्वतन्त्र प्लेटफर्म घोषणा',
       disclaimerText:
-        'हाम्रो बुटवल एक स्वतन्त्र ह्याकाथन नमुना परियोजना हो र बुटवल उपमहानगरपालिकाको आधिकारिक वेबसाइट होइन। चरण १ मा देखाइएका सबै गुनासो, स्थिति र तथ्याङ्कहरू स्थानीय ब्राउजरमा रहेका उदाहरण डेटा मात्र हुन्।',
-      copyright: '© २०२६ हाम्रो बुटवल · चरण १ नमुना',
+        'हाम्रो बुटवल एक स्वतन्त्र नागरिक प्लेटफर्म हो र बुटवल उपमहानगरपालिकाको आधिकारिक वेबसाइट होइन। आधिकारिक पोर्टल लिङ्क र आपतकालीन नम्बर प्रमाणित छन्; प्रत्यक्ष गुनासो ट्र्याकिङका लागि Supabase जडान आवश्यक छ।',
+      copyright: '© २०२६ हाम्रो बुटवल · स्वतन्त्र नागरिक प्लेटफर्म',
     },
   },
 };

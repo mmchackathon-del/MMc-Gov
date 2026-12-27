@@ -35,6 +35,19 @@ export function parseDatabaseRole(raw: unknown): DatabaseRole | null {
   return ALLOWED_DB_ROLES.has(normalized) ? (normalized as DatabaseRole) : null;
 }
 
+const ALLOWED_ACCOUNT_STATUSES = new Set(['active', 'pending_approval', 'inactive'] as const);
+
+export function parseAccountStatus(
+  raw: unknown
+): 'active' | 'pending_approval' | 'inactive' | null {
+  if (raw === undefined || raw === null) return 'active';
+  if (typeof raw !== 'string') return null;
+  const normalized = raw.trim().toLowerCase();
+  return ALLOWED_ACCOUNT_STATUSES.has(normalized as 'active' | 'pending_approval' | 'inactive')
+    ? (normalized as 'active' | 'pending_approval' | 'inactive')
+    : null;
+}
+
 export function isPublicRoute(route: PageRoute): boolean {
   return PUBLIC_ROUTES.has(route);
 }

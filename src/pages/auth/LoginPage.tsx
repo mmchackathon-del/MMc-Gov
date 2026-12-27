@@ -5,6 +5,7 @@ import {
   fetchUserProfile,
   signInWithEmailPassword,
   signInWithGoogleOAuth,
+  signOutAccount,
 } from '../../services/authService';
 import type { PageRoute } from '../../types/civic';
 import type { Phase3Translations } from '../../i18n/phase3Translations';
@@ -53,6 +54,12 @@ export function LoginPage({ t3, onNavigate }: LoginPageProps) {
       if (!profileRes.ok || !profileRes.data) {
         const key = profileRes.errorCode ?? 'profile_missing';
         setServerError(t3.authErrors[key]);
+        return;
+      }
+
+      if (profileRes.data.account_status && profileRes.data.account_status !== 'active') {
+        await signOutAccount();
+        setServerError(t3.authErrors.account_inactive);
         return;
       }
 

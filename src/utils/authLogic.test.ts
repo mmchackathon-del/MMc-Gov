@@ -4,6 +4,7 @@ import {
   canAccessRoute,
   getDefaultRouteForRole,
   mapAuthErrorCode,
+  parseAccountStatus,
   parseDatabaseRole,
   sanitizeInternalRoute,
   validateLoginForm,
@@ -19,6 +20,16 @@ test('parseDatabaseRole accepts only citizen, officer, admin', () => {
   assert.equal(parseDatabaseRole('superadmin'), null);
   assert.equal(parseDatabaseRole('ward_4_officer'), null);
   assert.equal(parseDatabaseRole(null), null);
+});
+
+test('parseAccountStatus validates allowed statuses and defaults missing legacy values to active', () => {
+  assert.equal(parseAccountStatus('active'), 'active');
+  assert.equal(parseAccountStatus(' PENDING_APPROVAL '), 'pending_approval');
+  assert.equal(parseAccountStatus('inactive'), 'inactive');
+  assert.equal(parseAccountStatus(undefined), 'active');
+  assert.equal(parseAccountStatus(null), 'active');
+  assert.equal(parseAccountStatus('suspended'), null);
+  assert.equal(parseAccountStatus('admin'), null);
 });
 
 test('Guest can browse all 8 public pages but cannot access protected dashboards', () => {

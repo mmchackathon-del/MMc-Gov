@@ -32,6 +32,7 @@ export interface Phase3Translations {
     | 'unconfigured'
     | 'profile_missing'
     | 'profile_invalid'
+    | 'account_inactive'
     | 'generic',
     string
   >;
@@ -316,6 +317,7 @@ export const PHASE3_TRANSLATIONS: Record<Language, Phase3Translations> = {
       unconfigured: 'Authentication requires VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to be configured.',
       profile_missing: 'Your account signed in, but your profile record was not found in the database.',
       profile_invalid: 'Your profile record could not be verified safely. Please contact the platform administrator.',
+      account_inactive: 'Your account is pending approval or currently inactive. Please contact the platform administrator.',
       generic: 'We could not complete this request right now. Please try again.',
     },
     validation: {
@@ -605,6 +607,7 @@ export const PHASE3_TRANSLATIONS: Record<Language, Phase3Translations> = {
       unconfigured: 'प्रमाणीकरणका लागि VITE_SUPABASE_URL र VITE_SUPABASE_ANON_KEY कन्फिगर हुनुपर्छ।',
       profile_missing: 'तपाईंको खाता लगइन भयो, तर डाटाबेसमा प्रोफाइल फेला परेन।',
       profile_invalid: 'तपाईंको प्रोफाइल सुरक्षित रूपमा प्रमाणित गर्न सकिएन। कृपया प्रशासकलाई सम्पर्क गर्नुहोस्।',
+      account_inactive: 'तपाईंको खाता स्वीकृतिको प्रतीक्षामा छ वा हाल निष्क्रिय छ। कृपया प्रशासकलाई सम्पर्क गर्नुहोस्।',
       generic: 'यो अनुरोध अहिले पूरा गर्न सकिएन। कृपया पुन: प्रयास गर्नुहोस्।',
     },
     validation: {

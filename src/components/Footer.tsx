@@ -40,7 +40,7 @@ export function Footer({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10">
           {/* Brand summary */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-3">
             <p className="font-display text-xl font-extrabold text-white tracking-tight">
               {t.brand}
             </p>
@@ -68,14 +68,14 @@ export function Footer({
           </div>
 
           {/* Emergency Contacts */}
-          <div className="md:col-span-2">
+          <div className="md:col-span-3">
             <h2 className="text-sm font-bold text-white mb-3">{t.footer.emergencyHeading}</h2>
             <ul className="space-y-1.5">
               {EMERGENCY_CONTACTS.map((contact) => (
                 <li key={contact.id}>
                   <a
                     href={`tel:${contact.number}`}
-                    className="inline-flex items-center gap-1.5 text-sm text-slate-200 hover:text-white hover:underline underline-offset-4 min-h-[34px] tabular-nums"
+                    className="inline-flex items-center gap-1.5 text-sm text-slate-200 hover:text-white hover:underline underline-offset-4 min-h-[34px] tabular-nums whitespace-nowrap"
                   >
                     <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
                     <span>{contact.label[lang]}:</span>

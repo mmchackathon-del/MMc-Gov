@@ -91,7 +91,6 @@ export function CityStatusStrip({
 
         {/* Utility row: Ward selector + Notifications popover */}
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <span className="hidden 2xl:inline text-[11px] text-slate-300">{t.demoTag}</span>
 
           <div className="inline-flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-slate-300 shrink-0" aria-hidden="true" />

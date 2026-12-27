@@ -198,7 +198,13 @@ export function NewsPage({
                       <p className="text-xs text-[#526071] flex flex-wrap gap-x-2">
                         <span className="font-semibold text-[#334155]">{t2.news.categories[art.category]}</span>
                         <span>·</span>
-                        <span>{art.isOfficialMunicipalNotice ? t2.news.officialLabel : t2.news.demoLabel}</span>
+                        <span>
+                          {art.isOfficialMunicipalNotice
+                            ? t2.news.officialLabel
+                            : art.isDemonstration
+                              ? t2.news.demoLabel
+                              : t2.news.independentLabel}
+                        </span>
                         <span>·</span>
                         <span>{art.displayDate[lang]}</span>
                       </p>

@@ -23,7 +23,7 @@ export type OfficerTab =
 
 export interface DepartmentRecord {
   id: string;
-  slug: string;
+  slug?: string;
   name_en: string;
   name_ne: string;
   description: string | null;

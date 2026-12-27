@@ -200,7 +200,7 @@ export function DevelopmentPage({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F1E33] hover:underline"
                     >
-                      <span>butwalmun.gov.np</span>
+                      <span>{safeUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </div>

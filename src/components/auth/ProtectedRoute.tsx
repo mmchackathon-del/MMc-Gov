@@ -76,7 +76,12 @@ export function ProtectedRoute({ route, t3, onNavigate, children }: ProtectedRou
 
   if (status === 'profile_error') {
     const detailKey =
-      errorCode === 'profile_missing' || errorCode === 'profile_invalid' ? errorCode : 'generic';
+      errorCode === 'profile_missing' ||
+      errorCode === 'profile_invalid' ||
+      errorCode === 'account_inactive' ||
+      errorCode === 'network_error'
+        ? errorCode
+        : 'generic';
     return (
       <section className="max-w-xl mx-auto px-4 py-12 sm:py-16">
         <div className="bg-white border border-[#FECACA] rounded-xl p-6 sm:p-8 shadow-sm">

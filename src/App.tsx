@@ -93,7 +93,7 @@ const BOOKMARKS_KEY = 'hamro_butwal_news_bookmarks_v1';
 
 function parseLocationHash(): ParsedRoute {
   const rawHash = window.location.hash;
-  if (rawHash.includes('type=recovery')) {
+  if (rawHash.includes('type=recovery') || window.location.search.includes('type=recovery')) {
     return { route: 'reset-password' };
   }
   const cleaned = rawHash.replace(/^#\/?/, '').split('?')[0];

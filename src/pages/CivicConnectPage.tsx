@@ -230,27 +230,35 @@ export function CivicConnectPage({
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredIssues.map((issue) => (
-              <button
-                key={issue.id}
-                type="button"
-                onClick={() => onOpenTrack(issue.id)}
-                className="text-left bg-white hover:bg-[#F8FAFC] border border-[#DCE2EA] rounded-xl p-4 flex flex-col justify-between cursor-pointer"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-[#334155]">{issue.id}</span>
-                    <StatusBadge status={issue.status} label={t.statusLabels[issue.status]} compact />
+          {filteredIssues.length === 0 ? (
+            <p className="p-8 text-center text-sm text-[#526071] bg-white border border-dashed border-[#CBD5E1] rounded-xl">
+              {lang === 'en'
+                ? 'No public complaints are currently loaded. Live citizen complaints appear here once Supabase database credentials are configured.'
+                : 'हाल कुनै सार्वजनिक गुनासो लोड गरिएको छैन। Supabase डेटाबेस जोडिएपछि प्रत्यक्ष नागरिक गुनासोहरू यहाँ देखिनेछन्।'}
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredIssues.map((issue) => (
+                <button
+                  key={issue.id}
+                  type="button"
+                  onClick={() => onOpenTrack(issue.id)}
+                  className="text-left bg-white hover:bg-[#F8FAFC] border border-[#DCE2EA] rounded-xl p-4 flex flex-col justify-between cursor-pointer"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-[#334155]">{issue.id}</span>
+                      <StatusBadge status={issue.status} label={t.statusLabels[issue.status]} compact />
+                    </div>
+                    <h3 className="mt-2 text-sm font-bold text-[#0F1E33] leading-snug">{issue.title[lang]}</h3>
                   </div>
-                  <h3 className="mt-2 text-sm font-bold text-[#0F1E33] leading-snug">{issue.title[lang]}</h3>
-                </div>
-                <p className="mt-3 text-xs text-[#526071]">
-                  {t.categories[issue.category]} · {t.map.wardLabel} {issue.ward} · {issue.landmark[lang]}
-                </p>
-              </button>
-            ))}
-          </div>
+                  <p className="mt-3 text-xs text-[#526071]">
+                    {t.categories[issue.category]} · {t.map.wardLabel} {issue.ward} · {issue.landmark[lang]}
+                  </p>
+                </button>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Public Consultation Placeholder */}

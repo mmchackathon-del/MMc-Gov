@@ -41,8 +41,8 @@ export function TransparencySection({ t }: TransparencySectionProps) {
         </p>
       </div>
 
-      {/* Explicit disclaimer for illustrative metrics */}
-      <p className="mt-4 text-xs sm:text-sm font-medium text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-4 py-2.5 inline-block">
+      {/* Honest data availability notice */}
+      <p className="mt-4 text-xs sm:text-sm font-medium text-[#334155] bg-[#F8FAFC] border border-[#DCE2EA] rounded-lg px-4 py-2.5 inline-block">
         {t.illustrativeNotice}
       </p>
 

@@ -68,12 +68,47 @@ export function AboutPage({ lang, t2, onNavigate }: AboutPageProps) {
               </a>
             </p>
             <p className="flex items-center gap-2.5">
+              <Mail className="w-4 h-4 text-[#0F1E33] shrink-0" aria-hidden="true" />
+              <a href={`mailto:${facts.itoEmail}`} className="font-mono text-[#0F1E33] hover:underline">
+                {facts.itoEmail}
+              </a>
+            </p>
+            <p className="flex items-center gap-2.5">
               <ExternalLink className="w-4 h-4 text-[#0F1E33] shrink-0" aria-hidden="true" />
               <a href={safePortal} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0F1E33] hover:underline">
                 butwalmun.gov.np
               </a>
             </p>
+            <p className="flex items-center gap-2.5">
+              <ExternalLink className="w-4 h-4 text-[#0F1E33] shrink-0" aria-hidden="true" />
+              <a href={facts.eserviceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0F1E33] hover:underline">
+                eservice.butwalmun.gov.np
+              </a>
+            </p>
+            <p className="flex items-center gap-2.5">
+              <ExternalLink className="w-4 h-4 text-[#0F1E33] shrink-0" aria-hidden="true" />
+              <a href={facts.daoUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0F1E33] hover:underline">
+                daorupandehi.moha.gov.np (+977-071-570159)
+              </a>
+            </p>
+            <p className="flex items-center gap-2.5">
+              <ExternalLink className="w-4 h-4 text-[#0F1E33] shrink-0" aria-hidden="true" />
+              <a href={facts.lumbiniOcmcmUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0F1E33] hover:underline">
+                ocmcm.lumbini.gov.np
+              </a>
+            </p>
+            <p className="flex items-center gap-2.5">
+              <ExternalLink className="w-4 h-4 text-[#0F1E33] shrink-0" aria-hidden="true" />
+              <a href={facts.lumbiniPpcUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0F1E33] hover:underline">
+                ppc.lumbini.gov.np
+              </a>
+            </p>
           </div>
+          <p className="text-xs text-[#64748B]">
+            {lang === 'en'
+              ? `Official contact and portal references last verified: ${facts.lastVerified}.`
+              : `आधिकारिक सम्पर्क र पोर्टल अन्तिम प्रमाणीकरण मिति: ${facts.lastVerified}।`}
+          </p>
         </section>
 
         <section className="bg-white border border-[#DCE2EA] rounded-xl p-6 sm:p-8 space-y-3">

@@ -1,17 +1,28 @@
 import { getSupabaseClient } from '../lib/supabase';
 import type { UserProfile } from '../types/phase3';
-import { mapAuthErrorCode, parseDatabaseRole, type SafeAuthErrorCode } from '../utils/authLogic';
+import {
+  mapAuthErrorCode,
+  parseAccountStatus,
+  parseDatabaseRole,
+  type SafeAuthErrorCode,
+} from '../utils/authLogic';
 
 export interface AuthActionResult<T = void> {
   ok: boolean;
   data?: T;
-  errorCode?: SafeAuthErrorCode | 'unconfigured' | 'profile_missing' | 'profile_invalid';
+  errorCode?:
+    | SafeAuthErrorCode
+    | 'unconfigured'
+    | 'profile_missing'
+    | 'profile_invalid'
+    | 'account_inactive';
 }
 
 function validateProfileRow(row: Record<string, unknown> | null): UserProfile | null {
   if (!row) return null;
   const role = parseDatabaseRole(row.role);
-  if (!role || typeof row.id !== 'string' || typeof row.email !== 'string') {
+  const accountStatus = parseAccountStatus(row.account_status);
+  if (!role || !accountStatus || typeof row.id !== 'string' || typeof row.email !== 'string') {
     return null;
   }
   return {
@@ -21,6 +32,7 @@ function validateProfileRow(row: Record<string, unknown> | null): UserProfile | 
     phone: typeof row.phone === 'string' ? row.phone : null,
     avatar_url: typeof row.avatar_url === 'string' ? row.avatar_url : null,
     role,
+    account_status: accountStatus,
     assigned_ward: typeof row.assigned_ward === 'number' ? row.assigned_ward : null,
     department: typeof row.department === 'string' ? row.department : null,
     created_at: typeof row.created_at === 'string' ? row.created_at : '',
@@ -39,7 +51,7 @@ export async function fetchUserProfile(userId: string): Promise<AuthActionResult
   const { data, error } = await supabase
     .from('profiles')
     .select(
-      'id, full_name, email, phone, avatar_url, role, assigned_ward, department, created_at, updated_at'
+      'id, full_name, email, phone, avatar_url, role, account_status, assigned_ward, department, created_at, updated_at'
     )
     .eq('id', userId)
     .maybeSingle();
@@ -89,7 +101,8 @@ export async function registerCitizen(input: {
   const supabase = getSupabaseClient();
   if (!supabase) return { ok: false, errorCode: 'unconfigured' };
 
-  const redirectTo = `${window.location.origin}/#/login`;
+  // Use clean origin URL so Supabase implicit/PKCE tokens are never appended after a hash route
+  const redirectTo = `${window.location.origin}/`;
   const { data, error } = await supabase.auth.signUp({
     email: input.email.trim().toLowerCase(),
     password: input.password,
@@ -135,8 +148,9 @@ export async function requestPasswordResetEmail(email: string): Promise<AuthActi
   const supabase = getSupabaseClient();
   if (!supabase) return { ok: false, errorCode: 'unconfigured' };
 
+  // Use clean origin URL; AuthContext catches PASSWORD_RECOVERY and routes to #/reset-password
   const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
-    redirectTo: `${window.location.origin}/#/reset-password`,
+    redirectTo: `${window.location.origin}/`,
   });
 
   if (error) {
@@ -178,7 +192,7 @@ export async function updateProfileSafeFields(
     })
     .eq('id', userId)
     .select(
-      'id, full_name, email, phone, avatar_url, role, assigned_ward, department, created_at, updated_at'
+      'id, full_name, email, phone, avatar_url, role, account_status, assigned_ward, department, created_at, updated_at'
     )
     .single();
 

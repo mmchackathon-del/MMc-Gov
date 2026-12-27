@@ -58,6 +58,7 @@ export interface Ward {
   label: LocalizedText;
   areaHint: LocalizedText;
   approximateCenter: [number, number];
+  chairperson?: string;
   officeAddressNote?: LocalizedText;
   verifiedContact?: string | null;
   servicesSummary?: LocalizedText;
@@ -70,6 +71,8 @@ export interface Department {
   locationNote: LocalizedText;
   verifiedPhone?: string | null;
   verifiedEmail?: string | null;
+  officialUrl?: string;
+  officeHours?: LocalizedText;
   isVerified: boolean;
 }
 

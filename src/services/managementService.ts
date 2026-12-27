@@ -21,7 +21,7 @@ import type {
   ResolutionDecision,
 } from '../types/phase4';
 import { buildAttachmentStoragePath, validateAttachmentFile } from '../utils/complaintLogic';
-import { mapManagementErrorCode, slugifyDepartment } from '../utils/managementLogic';
+import { mapManagementErrorCode } from '../utils/managementLogic';
 import { ATTACHMENT_BUCKET } from './complaintService';
 
 const SIGNED_URL_EXPIRES_SECONDS = 300; // 5 minutes short-lived URL
@@ -413,11 +413,9 @@ export async function createDepartment(input: {
   const supabase = getSupabaseClient();
   if (!supabase) return { ok: false, errorCode: 'unconfigured' };
 
-  const slug = slugifyDepartment(input.nameEn);
   const { data, error } = await supabase
     .from('departments')
     .insert({
-      slug,
       name_en: input.nameEn.trim(),
       name_ne: input.nameNe.trim(),
       description: input.description?.trim() || null,

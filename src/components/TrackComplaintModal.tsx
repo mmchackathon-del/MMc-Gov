@@ -92,35 +92,22 @@ export function TrackComplaintModal({
           </button>
         </form>
 
-        {/* Quick Sample IDs */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-[#526071] font-medium">{t.trackModal.sampleLabel}</span>
-          {['BTW-1042', 'BTW-1089'].map((sampleId) => (
-            <button
-              key={sampleId}
-              type="button"
-              onClick={() => runLookup(sampleId)}
-              className="font-mono font-semibold text-[#0F1E33] bg-[#F1F5F9] hover:bg-[#E2E8F0] border border-[#DCE2EA] rounded px-2.5 py-1.5 min-h-[34px] cursor-pointer"
-            >
-              {sampleId}
-            </button>
-          ))}
-          {sessionIssues.length > 0 && (
-            <>
-              <span className="text-[#526071] font-medium ml-1">{t.trackModal.sessionIdsLabel}</span>
-              {sessionIssues.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => runLookup(item.id)}
-                  className="font-mono font-semibold text-[#047857] bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] rounded px-2.5 py-1.5 min-h-[34px] cursor-pointer"
-                >
-                  {item.id}
-                </button>
-              ))}
-            </>
-          )}
-        </div>
+        {/* Session-submitted IDs only (no deleted demo IDs) */}
+        {sessionIssues.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="text-[#526071] font-medium">{t.trackModal.sessionIdsLabel}</span>
+            {sessionIssues.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => runLookup(item.id)}
+                className="font-mono font-semibold text-[#047857] bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] rounded px-2.5 py-1.5 min-h-[34px] cursor-pointer"
+              >
+                {item.id}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Result Area */}
         {!hasSearched ? (

@@ -200,7 +200,16 @@ export function CityPage({ lang, t2, selectedWard, onNavigate, onSelectWard }: C
                     <div>
                       <h3 className="text-lg font-bold text-[#0F1E33]">{w.label[lang]}</h3>
                       <p className="mt-1 text-sm text-[#526071]">{w.areaHint[lang]}</p>
-                      <p className="mt-3 text-xs text-[#64748B]">{t2.city.wardOfficeNote}</p>
+                      {w.chairperson && (
+                        <p className="mt-2.5 text-xs text-[#334155]">
+                          <span className="font-semibold text-[#0F1E33]">
+                            {lang === 'en' ? 'Chairperson:' : 'वडा अध्यक्ष:'}{' '}
+                          </span>
+                          {w.chairperson}
+                          <span className="text-[#64748B]"> (butwalmun.gov.np)</span>
+                        </p>
+                      )}
+                      <p className="mt-2 text-xs text-[#64748B]">{t2.city.wardOfficeNote}</p>
                     </div>
                     <div className="mt-4 pt-3 border-t border-[#EEF2F6] flex flex-wrap items-center gap-2">
                       <button
@@ -243,9 +252,12 @@ export function CityPage({ lang, t2, selectedWard, onNavigate, onSelectWard }: C
                   </div>
                   <p className="text-sm text-[#526071] max-w-2xl">{dept.description[lang]}</p>
                   <p className="text-xs text-[#64748B]">{dept.locationNote[lang]}</p>
+                  {dept.officeHours && (
+                    <p className="text-xs text-[#475569] font-medium">{dept.officeHours[lang]}</p>
+                  )}
                 </div>
 
-                <div className="text-xs space-y-1 shrink-0">
+                <div className="text-xs space-y-1.5 shrink-0">
                   {dept.verifiedPhone ? (
                     <a
                       href={`tel:${dept.verifiedPhone}`}
@@ -259,6 +271,19 @@ export function CityPage({ lang, t2, selectedWard, onNavigate, onSelectWard }: C
                   )}
                   {dept.verifiedEmail && (
                     <p className="font-mono text-[#334155]">{dept.verifiedEmail}</p>
+                  )}
+                  {dept.officialUrl && sanitizeExternalUrl(dept.officialUrl) && (
+                    <p>
+                      <a
+                        href={sanitizeExternalUrl(dept.officialUrl)!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-[#0F1E33] hover:underline"
+                      >
+                        <span>{dept.officialUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    </p>
                   )}
                 </div>
               </div>
@@ -303,7 +328,6 @@ export function CityPage({ lang, t2, selectedWard, onNavigate, onSelectWard }: C
                       <p className="mt-1 text-xs text-[#526071]">
                         {fac.ward ? `${t2.utility.wardSelectorLabel} ${fac.ward} · ` : ''}
                         {fac.areaLabel[lang]}
-                        {fac.isDemonstration ? ' · Demo/Ref' : ''}
                       </p>
                       <p className="mt-2.5 text-sm text-[#334155] leading-relaxed">
                         {fac.description[lang]}
