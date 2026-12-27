@@ -6,6 +6,7 @@ import { INITIAL_CIVIC_UPDATES } from './data/phase2Data';
 import { TRANSLATIONS } from './i18n/translations';
 import { PHASE2_TRANSLATIONS } from './i18n/phase2Translations';
 import { PHASE3_TRANSLATIONS } from './i18n/phase3Translations';
+import { PHASE4_TRANSLATIONS } from './i18n/phase4Translations';
 import type {
   CivicIssue,
   CivicUpdate,
@@ -57,11 +58,11 @@ const ComplaintDetailPage = lazy(() =>
 const ProfileSettingsPage = lazy(() =>
   import('./pages/citizen/ProfileSettingsPage').then((m) => ({ default: m.ProfileSettingsPage }))
 );
-const OfficerPlaceholderPage = lazy(() =>
-  import('./pages/role/OfficerPlaceholderPage').then((m) => ({ default: m.OfficerPlaceholderPage }))
+const OfficerDashboardPage = lazy(() =>
+  import('./pages/officer/OfficerDashboardPage').then((m) => ({ default: m.OfficerDashboardPage }))
 );
-const AdminPlaceholderPage = lazy(() =>
-  import('./pages/role/AdminPlaceholderPage').then((m) => ({ default: m.AdminPlaceholderPage }))
+const AdminDashboardPage = lazy(() =>
+  import('./pages/admin/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
 );
 
 interface ParsedRoute {
@@ -156,6 +157,7 @@ function AppShell() {
   const t = TRANSLATIONS[lang];
   const t2 = PHASE2_TRANSLATIONS[lang];
   const t3 = PHASE3_TRANSLATIONS[lang];
+  const t4 = PHASE4_TRANSLATIONS[lang];
   const route = parsed.route;
 
   useEffect(() => {
@@ -459,7 +461,13 @@ function AppShell() {
         {route === 'officer' && (
           <ProtectedRoute route="officer" t3={t3} onNavigate={navigate}>
             <Suspense fallback={<RouteFallback />}>
-              <OfficerPlaceholderPage t3={t3} onNavigate={navigate} />
+              <OfficerDashboardPage
+                lang={lang}
+                t={t}
+                t3={t3}
+                t4={t4}
+                onNavigate={navigate}
+              />
             </Suspense>
           </ProtectedRoute>
         )}
@@ -467,7 +475,7 @@ function AppShell() {
         {route === 'admin' && (
           <ProtectedRoute route="admin" t3={t3} onNavigate={navigate}>
             <Suspense fallback={<RouteFallback />}>
-              <AdminPlaceholderPage t3={t3} onNavigate={navigate} />
+              <AdminDashboardPage lang={lang} t={t} t3={t3} t4={t4} />
             </Suspense>
           </ProtectedRoute>
         )}

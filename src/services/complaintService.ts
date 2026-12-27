@@ -45,8 +45,11 @@ export async function listCitizenComplaints(options?: {
   const offset = Math.max(options?.offset ?? 0, 0);
 
   const { data, error, count } = await supabase
-    .from('complaints')
-    .select('*', { count: 'exact' })
+    .from('citizen_complaints_view')
+    .select(
+      'id, tracking_id, citizen_id, title, description, category, ward_number, location_description, latitude, longitude, status, priority, assigned_department_name, resolution_status, resolution_summary, rejection_reason, created_at, updated_at',
+      { count: 'exact' }
+    )
     .order('created_at', { ascending: false })
     .range(offset, offset + limit - 1);
 
@@ -54,11 +57,17 @@ export async function listCitizenComplaints(options?: {
     return { ok: false, errorCode: mapComplaintDbErrorCode(error) };
   }
 
+  const items = ((data ?? []) as Array<Record<string, unknown>>).map((row) => ({
+    ...(row as unknown as ComplaintRecord),
+    assigned_officer_id: null,
+    is_public: false,
+  }));
+
   return {
     ok: true,
     data: {
-      items: (data ?? []) as ComplaintRecord[],
-      totalCount: count ?? (data?.length ?? 0),
+      items,
+      totalCount: count ?? items.length,
     },
   };
 }
@@ -94,8 +103,10 @@ export async function getComplaintDetailsByTrackingId(
   if (!cleanTracking) return { ok: false, errorCode: 'not_found' };
 
   const { data: complaint, error: cError } = await supabase
-    .from('complaints')
-    .select('*')
+    .from('citizen_complaints_view')
+    .select(
+      'id, tracking_id, citizen_id, title, description, category, ward_number, location_description, latitude, longitude, status, priority, assigned_department_name, resolution_status, resolution_summary, rejection_reason, created_at, updated_at'
+    )
     .eq('tracking_id', cleanTracking)
     .maybeSingle();
 
@@ -106,18 +117,24 @@ export async function getComplaintDetailsByTrackingId(
     return { ok: false, errorCode: 'not_found' };
   }
 
-  const record = complaint as ComplaintRecord;
+  const record: ComplaintRecord = {
+    ...(complaint as unknown as ComplaintRecord),
+    assigned_officer_id: null,
+    is_public: false,
+  };
 
   const [updatesRes, attachRes] = await Promise.all([
     supabase
       .from('complaint_updates')
-      .select('*')
+      .select('id, complaint_id, updated_by, previous_status, new_status, message, is_internal, action_type, created_at')
       .eq('complaint_id', record.id)
+      .eq('is_internal', false)
       .order('created_at', { ascending: true }),
     supabase
       .from('complaint_attachments')
-      .select('*')
+      .select('id, complaint_id, uploaded_by, storage_path, file_type, file_size_bytes, attachment_kind, visible_to_citizen, created_at')
       .eq('complaint_id', record.id)
+      .eq('visible_to_citizen', true)
       .order('created_at', { ascending: true }),
   ]);
 

@@ -13,8 +13,14 @@ In the Supabase SQL Editor (or via Supabase CLI `supabase db push`), execute in 
 
 1. `supabase/migrations/20261227000001_phase3_schema.sql`
 2. `supabase/migrations/20261227000002_phase3_rls_and_storage.sql`
+3. `supabase/migrations/20261227000003_phase4_management_schema.sql`
+4. `supabase/migrations/20261227000004_phase4_rls_and_rpcs.sql`
 
-These migrations are non-destructive and additive (`CREATE TABLE IF NOT EXISTS`, `CREATE OR REPLACE FUNCTION`, `DROP POLICY IF EXISTS`).
+These migrations are non-destructive and additive (`CREATE TABLE IF NOT EXISTS`, `ADD COLUMN IF NOT EXISTS`, `CREATE OR REPLACE FUNCTION`, `DROP POLICY IF EXISTS`).
+
+## 2b. Provisioning Officer Accounts Securely (Phase 4)
+- **Existing registered user:** Use **Admin Dashboard → Officers → Promote Existing Account by Email**.
+- **Brand-new Officer email:** Invite the user from **Supabase Dashboard → Authentication → Users → Invite User** (never place `service_role` keys in frontend code), then promote and assign their ward/department from the Admin Dashboard.
 
 ## 3. Configure Supabase Auth
 - **Email/Password**: Enabled by default under **Authentication → Providers → Email**. Configure email confirmation settings as needed for your environment.

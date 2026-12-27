@@ -52,6 +52,19 @@ export interface ComplaintRecord {
   status: ComplaintStatus;
   priority: ComplaintPriority;
   assigned_officer_id: string | null;
+  assigned_department_id?: string | null;
+  assigned_department_name?: string | null;
+  assigned_at?: string | null;
+  assigned_by?: string | null;
+  assignment_note?: string | null;
+  resolution_status?: 'none' | 'pending_verification' | 'approved' | 'returned';
+  resolution_summary?: string | null;
+  resolution_submitted_at?: string | null;
+  resolution_submitted_by?: string | null;
+  verified_at?: string | null;
+  verified_by?: string | null;
+  verification_note?: string | null;
+  rejection_reason?: string | null;
   is_public: boolean;
   created_at: string;
   updated_at: string;
@@ -64,6 +77,8 @@ export interface ComplaintAttachment {
   storage_path: string;
   file_type: 'image/jpeg' | 'image/png' | 'image/webp';
   file_size_bytes: number | null;
+  attachment_kind?: 'citizen_evidence' | 'resolution_evidence';
+  visible_to_citizen?: boolean;
   created_at: string;
   signedUrl?: string | null;
 }
@@ -75,6 +90,8 @@ export interface ComplaintUpdateRecord {
   previous_status: ComplaintStatus | null;
   new_status: ComplaintStatus;
   message: string;
+  is_internal?: boolean;
+  action_type?: string;
   created_at: string;
 }
 

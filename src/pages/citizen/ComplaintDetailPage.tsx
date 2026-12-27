@@ -170,6 +170,37 @@ export function ComplaintDetailPage({
           </p>
         </div>
 
+        {complaint.assigned_department_name && (
+          <div className="rounded-lg bg-[#EEF2FF] border border-[#C7D2FE] px-4 py-3 text-xs text-[#312E81]">
+            <span className="font-semibold">
+              {lang === 'ne' ? 'तोकिएको श्रेणी: ' : 'Assigned category: '}
+            </span>
+            <span>{complaint.assigned_department_name}</span>
+          </div>
+        )}
+
+        {complaint.resolution_status === 'approved' && complaint.resolution_summary && (
+          <div className="rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] p-4">
+            <h2 className="text-xs font-bold text-[#065F46] uppercase tracking-wider">
+              {lang === 'ne' ? 'प्रमाणित समाधान सारांश' : 'Verified Resolution Summary'}
+            </h2>
+            <p className="mt-1 text-sm text-[#064E3B] leading-relaxed whitespace-pre-line">
+              {complaint.resolution_summary}
+            </p>
+          </div>
+        )}
+
+        {complaint.status === 'rejected' && complaint.rejection_reason && (
+          <div className="rounded-lg bg-[#FEF2F2] border border-[#FECACA] p-4">
+            <h2 className="text-xs font-bold text-[#991B1B] uppercase tracking-wider">
+              {lang === 'ne' ? 'अस्वीकृतिको कारण' : 'Reason for Rejection'}
+            </h2>
+            <p className="mt-1 text-sm text-[#7F1D1D] leading-relaxed whitespace-pre-line">
+              {complaint.rejection_reason}
+            </p>
+          </div>
+        )}
+
         {latestUpdate && (
           <div className="rounded-lg bg-[#F8FAFC] border border-[#DCE2EA] p-4">
             <h2 className="text-xs font-bold text-[#0F1E33] uppercase tracking-wider">
