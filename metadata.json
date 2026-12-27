@@ -1,0 +1,6 @@
+{
+  "name": "Hamro Butwal",
+  "description": "A civic problem-solving web application for residents of Butwal Sub-Metropolitan City to report local issues, track complaints, and access essential municipal services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

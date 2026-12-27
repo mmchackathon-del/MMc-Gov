@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-civic-navy: #0F1E33;
+  --color-civic-navy-hover: #192E4D;
+  --color-civic-slate: #334155;
+  --color-civic-muted: #526071;
+  --color-civic-canvas: #F5F7FA;
+  --color-civic-surface: #FFFFFF;
+  --color-civic-border: #DCE2EA;
+  --color-status-pending: #B91C1C;
+  --color-status-pending-bg: #FEF2F2;
+  --color-status-progress: #B45309;
+  --color-status-progress-bg: #FFFBEB;
+  --color-status-resolved: #047857;
+  --color-status-resolved-bg: #ECFDF5;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Public Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-civic-canvas);
+    color: #0F172A;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  html[lang="ne"] {
+    font-family: "Noto Sans Devanagari", "Public Sans", system-ui, sans-serif;
+  }
+
+  html[lang="ne"] .font-display {
+    font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #0F1E33;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Custom Leaflet pin styling for clean accessible civic markers */
+.butwal-issue-pin {
+  background: transparent;
+  border: none;
+}
+
+.butwal-landmark-label {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: "Public Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0F1E33;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+  border: 1px solid #DCE2EA;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
